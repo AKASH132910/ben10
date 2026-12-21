@@ -1,6 +1,8 @@
 from django.urls import path
-from . import views               #here we are importing the data from the views.py so we used views
+from . import views
 
-urlpatterns =[
-  path("",views.index,name="index")
+app_name = "ridefeatures"
+urlpatterns = [
+    path('register/', views.register_customer, name='register_customer'),
+    path('register/success/', views.register_success, name='register_success'),
 ]
