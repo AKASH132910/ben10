@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Vehicle Rental System</title>
+  </head>
+  <body>
+    <h1>Welcome to Vehicle Rental System</h1>
+    {% if user.is_authenticated %}
+
+    <h2>Welcome, {{ user.username}}!</h2>
+
+    <a href="{% url 'ridefeatures:customer_dashboard' %}"> My Details </a>
+
+    <form method="POST" action="{% url 'ridefeatures:logout_customer' %}">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+
+    {% else %}
+    <p>please register to book the vehicle </p>
+    <a href="{% url 'ridefeatures:register_customer' %}"> Register </a>
+    <p>If you already have an account please login here</p>
+    <a href="{% url 'ridefeatures:login_customer' %}"> Login </a>
+
+    {% endif %}
+    <p>Find and rent your preferred vehicle with ease.</p>
+
+    <h2>Available Vehicles</h2>
+
+    {% for vehicle in vehicles %}
+
+    <div>
+      <h3>{{ vehicle.vehicle_name }}</h3>
+
+      <p>Vehicle Number: {{ vehicle.vehicle_number }}</p>
+      <p>Category: {{ vehicle.get_vehicle_category_display }}</p>
+      <p>Fuel Type: {{ vehicle.get_fuel_type_display }}</p>
+      <p>Hourly Price: ₹{{ vehicle.price_per_hour }}</p>
+      <p>Daily Price: ₹{{ vehicle.price_per_day }}</p>
+    </div>
+
+    {% empty %}
+
+    <p>No vehicles are currently available.</p>
+
+    {% endfor %}
+
+    <h2>Our Features</h2>
+    <ul>
+      <li>Browse Available Vehicles</li>
+      <li>Two-Wheeler and Four-Wheeler Rentals</li>
+      <li>Electric, Petrol and Diesel Vehicles</li>
+      <li>Hourly and Daily Rentals</li>
+      <li>Easy Online Booking</li>
+    </ul>
+
+    <a href="{% url 'ridefeatures:register_customer' %}">
+      <button>Book a Vehicle</button>
+    </a>
+
+    {% comment %} <a href="{% url 'ridefeatures:login_customer' %}">
+      <button>Login</button> {% endcomment %}
+    </a>
+  </body>
+</html>

@@ -3,6 +3,9 @@ from . import views
 
 app_name = "ridefeatures"
 urlpatterns = [
+    path('', views.homepage, name='homepage'),
     path('register/', views.register_customer, name='register_customer'),
-    path('register/success/', views.register_success, name='register_success'),
+    path('login/', views.login_customer, name='login_customer'),
+    path('logout/', views.logout_customer, name='logout_customer'),
+    path('dashboard/', views.customer_dashboard, name='customer_dashboard'),
 ]

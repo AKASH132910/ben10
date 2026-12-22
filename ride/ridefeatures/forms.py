@@ -1,6 +1,7 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
 from django.contrib.auth.models import User
+
 
 class CustomerRegistrationForm(UserCreationForm):
 
@@ -12,13 +13,7 @@ class CustomerRegistrationForm(UserCreationForm):
     class Meta:
         model = User
         fields = [
-            'username',
-            'first_name',
-            'last_name',
-            'email',
-            'phone_number',
-            'password1',
-            'password2',
+            'username','first_name', 'last_name', 'email', 'phone_number', 'password1','password2',
         ]
 
     # field_order = [
@@ -38,3 +33,7 @@ class CustomerRegistrationForm(UserCreationForm):
             raise forms.ValidationError("Email already exists")
 
         return email
+    
+    
+class CustomerLoginForm(AuthenticationForm):
+    pass
