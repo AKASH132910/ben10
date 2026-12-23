@@ -8,4 +8,5 @@ urlpatterns = [
     path('login/', views.login_customer, name='login_customer'),
     path('logout/', views.logout_customer, name='logout_customer'),
     path('dashboard/', views.customer_dashboard, name='customer_dashboard'),
+    path('book/<int:vehicle_id>/', views.book_vehicle, name='book_vehicle'),
 ]

@@ -1,11 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.db import transaction
-from .forms import CustomerRegistrationForm
-from .models import Customer,Vehicle
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
-from .forms import CustomerLoginForm
+from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
+from .forms import CustomerRegistrationForm, CustomerLoginForm, BookingForm
+from .models import Customer, Vehicle
 
 def register_customer(request):
 
@@ -23,7 +23,7 @@ def register_customer(request):
                     phone_number=form.cleaned_data['phone_number']
                 )
 
-            return redirect('ridefeatures:homepage.html')
+            return redirect('ridefeatures:homepage')
 
     else:
         form = CustomerRegistrationForm()
@@ -64,12 +64,35 @@ def logout_customer(request):
     return redirect('ridefeatures:login_customer')
 
 
-@require_POST
-def logout_customer(request):
-    logout(request)
-    return redirect('ridefeatures:login_customer')
-
 
 def homepage(request):
     vehicles = Vehicle.objects.filter(availability=True)
     return render(request, 'homepage.html', {'vehicles': vehicles})
+
+
+
+
+
+@login_required(login_url=reverse_lazy('ridefeatures:login_customer'))
+def book_vehicle(request, vehicle_id):
+
+    vehicle = get_object_or_404(Vehicle, id=vehicle_id, availability=True)
+
+    if request.method == 'POST':
+        form = BookingForm(request.POST)
+
+        if form.is_valid():
+            booking = form.save(commit=False)
+            booking.customer = request.user.customer
+            booking.vehicle = vehicle
+            booking.save()
+
+            return redirect('ridefeatures:homepage')
+
+    else:
+        form = BookingForm()
+
+    return render(request, 'booking.html', {
+        'form': form,
+        'vehicle': vehicle
+    })

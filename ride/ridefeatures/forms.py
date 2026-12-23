@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
 from django.contrib.auth.models import User
+from .models import Customer, Vehicle, Booking
 
 
 class CustomerRegistrationForm(UserCreationForm):
@@ -37,3 +38,30 @@ class CustomerRegistrationForm(UserCreationForm):
     
 class CustomerLoginForm(AuthenticationForm):
     pass
+
+
+
+class BookingForm(forms.ModelForm):
+    class Meta:
+        model = Booking
+        fields = [
+            'start_datetime',
+            'end_datetime',
+            'rental_type',
+            'driver_required'
+        ]
+        widgets = {
+            'start_datetime': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+            'end_datetime': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        start = cleaned_data.get('start_datetime')
+        end = cleaned_data.get('end_datetime')
+
+        if start and end and end <= start:
+            self.add_error('end_datetime', 'End date and time must be later than start date and time.')
+
+        return cleaned_data

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Booking</title>
+</head>
+<body>
+
+    <h2>Book Your Vehicle</h2>
+
+    <h3>{{ vehicle.vehicle_name }}</h3>
+
+    <p>Vehicle Number: {{ vehicle.vehicle_number }}</p>
+    <p>Hourly Price: ₹{{ vehicle.price_per_hour }}</p>
+    <p>Daily Price: ₹{{ vehicle.price_per_day }}</p>
+
+    <h3>Rental Details</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+</body>
+</html>
