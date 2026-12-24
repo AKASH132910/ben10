@@ -1,12 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>Customer Dashboard</title>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <h2>Welcome to Vehicle Rental</h2>
+    
+
+    <a href="{% url 'ridefeatures:my_bookings' %}"> My Bookings </a>
 
     <h3>Welcome, {{ request.user.first_name }}!</h3>
 
@@ -15,10 +17,10 @@
     <p>Email: {{ request.user.email }}</p>
 
     <form method="POST" action="{% url 'ridefeatures:logout_customer' %}">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
+      {% csrf_token %}
 
-
-</body>
+      <a href="{% url 'ridefeatures:homepage' %}"> Back to Home </a>
+      <button type="submit">Logout</button>
+    </form>
+  </body>
 </html>

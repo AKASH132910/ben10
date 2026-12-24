@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Bookings</title>
+  </head>
+  <body>
+    <h2>My Bookings</h2>
+
+    {% for booking in bookings %}
+    <div>
+      <h3>{{ booking.vehicle.vehicle_name }}</h3>
+
+      <p>Vehicle Number: {{ booking.vehicle.vehicle_number }}</p>
+      <p>Start: {{ booking.start_datetime }}</p>
+      <p>End: {{ booking.end_datetime }}</p>
+      <p>Rental Type: {{ booking.get_rental_type_display }}</p>
+      <p>Driver Required: {{ booking.driver_required }}</p>
+
+      <p>Booking Status: {{ booking.get_booking_status_display }}</p>
+    </div>
+    <hr />
+
+    {% if booking.booking_status == 'PENDING' %}
+    <form
+      method="POST"
+      action="{% url 'ridefeatures:cancel_booking' booking.id %}"
+    >
+      {% csrf_token %}
+      <button type="submit">Cancel Booking</button>
+    </form>
+    {% elif booking.booking_status == 'CANCELLED' %}
+    <p>Booking Cancelled</p>
+    {% endif %} {% empty %}
+    <p>You haven't made any bookings yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'ridefeatures:homepage' %}">Back to Home</a>
+  </body>
+</html>
+```

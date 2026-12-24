@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django import forms
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
 from django.contrib.auth.models import User
@@ -60,8 +61,28 @@ class BookingForm(forms.ModelForm):
 
         start = cleaned_data.get('start_datetime')
         end = cleaned_data.get('end_datetime')
+        
+        if start and start < timezone.now():
+            self.add_error('start_datetime', 'You cannot book a vehicle for a past date or time.')
 
         if start and end and end <= start:
             self.add_error('end_datetime', 'End date and time must be later than start date and time.')
+            
+        vehicle = self.initial.get('vehicle')
+
+        if start and end and vehicle:
+         overlapping = Booking.objects.filter(
+         vehicle=vehicle,
+         start_datetime__lt=end,
+         end_datetime__gt=start
+         ).exclude(
+           booking_status__in=['CANCELLED', 'REJECTED']
+         )
+
+        if overlapping.exists():
+             self.add_error(
+            'start_datetime',
+            'This vehicle is already booked during the selected time.'
+           )
 
         return cleaned_data

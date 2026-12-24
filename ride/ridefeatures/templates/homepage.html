@@ -12,7 +12,7 @@
         <h2>Welcome, {{ user.username }}!</h2>
 
         <a href="{% url 'ridefeatures:customer_dashboard' %}">My Details</a>
-
+     
         <form method="POST" action="{% url 'ridefeatures:logout_customer' %}">
             {% csrf_token %}
             <button type="submit">Logout</button>

@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>Vehicle Booking</title>
-</head>
-<body>
-
+  </head>
+  <body>
     <h2>Book Your Vehicle</h2>
 
     <h3>{{ vehicle.vehicle_name }}</h3>
@@ -16,12 +15,17 @@
     <h3>Rental Details</h3>
 
     <form method="POST">
-        {% csrf_token %}
+      {% csrf_token %} {% for field in form %}
+      <p>
+        {{ field.label }} {{ field }} {% for error in field.errors %}
+        <span style="color: red">{{ error }}</span>
+        {% endfor %}
+      </p>
+      {% endfor %} {% for error in form.non_field_errors %}
+      <p style="color: red">{{ error }}</p>
+      {% endfor %}
 
-        {{ form.as_p }}
-
-        <button type="submit">Confirm Booking</button>
+      <button type="submit">Confirm Booking</button>
     </form>
-
-</body>
+  </body>
 </html>

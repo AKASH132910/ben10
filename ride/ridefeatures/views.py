@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 from .forms import CustomerRegistrationForm, CustomerLoginForm, BookingForm
-from .models import Customer, Vehicle
+from .models import Customer, Vehicle,Booking
 
 def register_customer(request):
 
@@ -79,8 +79,7 @@ def book_vehicle(request, vehicle_id):
     vehicle = get_object_or_404(Vehicle, id=vehicle_id, availability=True)
 
     if request.method == 'POST':
-        form = BookingForm(request.POST)
-
+        form = BookingForm(request.POST, initial={'vehicle': vehicle})
         if form.is_valid():
             booking = form.save(commit=False)
             booking.customer = request.user.customer
@@ -90,9 +89,36 @@ def book_vehicle(request, vehicle_id):
             return redirect('ridefeatures:homepage')
 
     else:
-        form = BookingForm()
-
+       form = BookingForm(initial={'vehicle': vehicle})
+       
     return render(request, 'booking.html', {
         'form': form,
         'vehicle': vehicle
     })
+    
+@login_required(login_url='ridefeatures:login_customer')
+def my_bookings(request):
+    bookings = Booking.objects.filter(
+        customer=request.user.customer
+    ).order_by('-id')
+
+    return render(request, 'my_bookings.html', {
+        'bookings': bookings
+    })
+    
+
+
+@login_required(login_url='ridefeatures:login_customer')
+@require_POST
+def cancel_booking(request, booking_id):
+    booking = get_object_or_404(
+        Booking,
+        id=booking_id,
+        customer=request.user.customer
+    )
+
+    if booking.booking_status == 'PENDING':
+        booking.booking_status = 'CANCELLED'
+        booking.save()
+
+    return redirect('ridefeatures:my_bookings')
